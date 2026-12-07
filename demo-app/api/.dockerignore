@@ -1,0 +1,19 @@
+# 런타임에 필요 없는 파일과 비밀 파일이 이미지에 들어가지 않게 한다
+.git
+.gitignore
+.dockerignore
+Dockerfile
+**/__pycache__
+**/*.pyc
+.pytest_cache
+tests/
+conftest.py
+pytest.ini
+*.md
+.env
+.env.*
+*.pem
+*.key
+kubeconfig*
+.venv
+venv

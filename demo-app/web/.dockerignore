@@ -1,0 +1,14 @@
+# 로컬 산출물·비밀 파일이 빌드 컨텍스트에 들어가지 않게 한다
+# (build/ 가 들어가면 이전 빌드 번들·소스맵이 이미지에 섞인다)
+.git
+.gitignore
+.dockerignore
+Dockerfile
+node_modules
+build
+*.md
+.env
+.env.*
+*.pem
+*.key
+kubeconfig*

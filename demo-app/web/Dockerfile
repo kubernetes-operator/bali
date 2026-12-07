@@ -16,7 +16,9 @@ RUN npm install
 COPY . .
 
 # CI=false: 경고를 에러로 취급하지 않음 (빌드 실패 방지)
-ENV CI=false
+# GENERATE_SOURCEMAP=false: 공개 이미지에 원본 소스(.map)가 들어가지 않게 한다
+ENV CI=false \
+    GENERATE_SOURCEMAP=false
 RUN npm run build
 
 # 빌드 결과 확인 (디버깅용)
