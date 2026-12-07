@@ -10,10 +10,9 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from database import engine, SessionLocal
 from models.schemas import Base, User
-from passlib.context import CryptContext
-
-# 비밀번호 해시 컨텍스트 (bcrypt 사용)
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+# 비밀번호 해시는 앱 로그인 검증과 같은 함수를 쓴다
+# (passlib 1.7.4 는 bcrypt 4.1+ 와 호환되지 않아 초기 데이터 삽입이 실패했음)
+from core.auth_service import hash_password
 
 
 def create_tables() -> None:
@@ -45,7 +44,7 @@ def seed_admin_user() -> None:
         admin = User(
             username="admin",
             email="admin@demo.local",
-            hashed_password=pwd_context.hash("password123"),
+            hashed_password=hash_password("password123"),
             is_active=True,
         )
         db.add(admin)
